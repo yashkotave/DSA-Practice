@@ -10,22 +10,14 @@ class Solution {
             return false;
         }
 
-        int p1 = 0; // Pointer for string s
-        int p2 = 0; // Pointer for string t
-
-        int sLen = s.length();
-        int tLen = t.length();
-
-        while (p1 < sLen && p2 < tLen) {
-            // If characters match, advance candidate pointer
-            if (s.charAt(p1) == t.charAt(p2)) {
-                p1++;
+        int i =0;
+        int j =0;
+        while(i<s.length() && j<t.length()){
+            if(s.charAt(i)== t.charAt(j)){
+                i++;
             }
-            // Always advance target container pointer
-            p2++;
+            j++;
         }
-
-        // If p1 traversed all characters of s, s is a subsequence of t
-        return p1 == sLen;
+    return i == s.length();
     }
 }
